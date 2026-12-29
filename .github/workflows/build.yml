@@ -6,8 +6,8 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - name: Configure
@@ -27,7 +27,7 @@ jobs:
         run: python -X utf8 tests/gui.py build/MinSizeRel/JITNotepad.exe
       - name: Package
         run: cmake --build build --config MinSizeRel --target installer
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: JIT-NOTEPAD-Windows-x64
           path: build/MinSizeRel/JITNotepad*.exe

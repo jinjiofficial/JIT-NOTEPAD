@@ -115,4 +115,3 @@ Section "Uninstall"
  Abort
  done:
 SectionEnd
-

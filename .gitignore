@@ -7,3 +7,4 @@
 JITNotepad.ini
 *.tmp
 *.bak
+__pycache__/

@@ -57,7 +57,9 @@ def test(exe, f):
         def cmd(i): return send(h,273,i)
         def dlg(i):
             post(h,273,i,0)
-            return wait_for(lambda: windows(p,'#32770'))[0]
+            d = wait_for(lambda: [x for x in windows(p,'#32770') if u.IsWindowVisible(x)])[0]
+            send(d,0)
+            return d
         def close(d, command=2):
             wait_for(lambda: u.IsWindowVisible(d))
             if command==1 and not get(d,1): post(d,16,0,0)
@@ -136,5 +138,3 @@ if __name__=='__main__':
                      ('A'*8191+'🌿').encode()):
             roundtrip(exe,f,data)
         print('GUI checks passed')
-
-
