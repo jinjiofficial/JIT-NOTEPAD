@@ -42,11 +42,11 @@ def wait_for(f):
 get = u.GetDlgItem
 post = u.PostMessageW
 
-def launch(exe, file):
+def launch(exe, *files):
     si = sp.STARTUPINFO()
     si.dwFlags = sp.STARTF_USESHOWWINDOW
     si.wShowWindow = 4
-    p = sp.Popen([exe, file], startupinfo=si)
+    p = sp.Popen([exe, *files], startupinfo=si)
     assert u.WaitForInputIdle(int(p._handle), 6000) == 0
     return p
 def test(exe, f):
@@ -126,6 +126,51 @@ def roundtrip(exe, f, data):
     finally:
         if p.poll() is None: p.kill()
         p.wait()
+def multi(exe, f):
+    import uuid
+    other = f.with_name('다른 문서 ' + uuid.uuid4().hex + '.cmd')
+    other.write_bytes(b'@echo off\\r\\nrem Plain text only')
+    p = launch(exe, f, other)
+    second = None
+    try:
+        first = windows(p, 'JITNotepad.Main')[0]
+        second = wait_for(lambda: u.FindWindowW('JITNotepad.Main', other.name+' - JIT NOTEPAD'))
+        child = t.DWORD()
+        u.GetWindowThreadProcessId(second, c.byref(child))
+        assert child.value != p.pid
+        assert title(get(second,1)) == other.read_bytes().decode()
+        post(second,16,0,0)
+        wait_for(lambda: not u.IsWindow(second))
+        assert f.name in title(first)
+        post(first,16,0,0)
+        assert p.wait(5)==0
+    finally:
+        if second and u.IsWindow(second): post(second,16,0,0)
+        if p.poll() is None: p.kill()
+        p.wait()
+
+def legacy(exe,f):
+    sample = '한글 문서\\r\\n한자'
+    f.write_bytes(sample.encode('cp949'))
+    p = launch(exe,f)
+    try:
+        h = windows(p,'JITNotepad.Main')[0]
+        def visible():
+            return [x for x in windows(p,'#32770') if u.IsWindowVisible(x)]
+        box = wait_for(visible)[0]
+        post(get(box,6),245,0,0)
+        d = wait_for(lambda:[x for x in visible() if x!=box])[0]
+        assert send(get(d,101),327)==4  # CB_GETCURSEL, CP949
+        post(get(d,1),245,0,0)
+        wait_for(lambda:f.name in title(h))
+        assert title(get(h,1))==sample
+        post(h,273,204,0)
+        post(h,16,0,0)
+        assert p.wait(5)==0 and f.read_bytes()==sample.encode('cp949')
+    finally:
+        if p.poll() is None: p.kill()
+        p.wait()
+
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp)/'JITNotepad.exe'
@@ -137,4 +182,6 @@ if __name__=='__main__':
                      '한글\r🌿\r'.encode('utf-16'), b'\xfe\xff'+'你好\r\n'.encode('utf-16-be'),
                      ('A'*8191+'🌿').encode()):
             roundtrip(exe,f,data)
+        multi(exe,f)
+        legacy(exe,f)
         print('GUI checks passed')

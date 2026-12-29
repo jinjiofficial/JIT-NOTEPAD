@@ -80,7 +80,7 @@ void App::installText(const Str& s, Doc&& next) {
     // Stage in a separate control. A failed import must leave the old undo stack intact.
     HWND h = CreateWindowExW(WS_EX_ACCEPTFILES, MSFTEDIT_CLASS, L"",
                              WS_CHILD | WS_TABSTOP | ES_MULTILINE | ES_NOHIDESEL | ES_AUTOVSCROLL |
-                                 ES_AUTOHSCROLL | WS_VSCROLL | WS_HSCROLL,
+                                 ES_AUTOHSCROLL | ES_NOOLEDRAGDROP | WS_VSCROLL | WS_HSCROLL,
                              0, 0, px(720), px(480), win, (HMENU)1, inst, nullptr);
     require(h != nullptr);
     try {
