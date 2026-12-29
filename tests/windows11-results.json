@@ -1,0 +1,136 @@
+{
+  "exe_bytes": 369152,
+  "first_run_ms": 38.031,
+  "warm_median_ms": 34.638999999999996,
+  "warm_p95_ms": 35.937,
+  "warm_ms": [
+    34.256,
+    33.347,
+    35.711,
+    34.188,
+    35.832,
+    35.216,
+    35.247,
+    36.456,
+    35.048,
+    34.52,
+    34.251,
+    34.596,
+    34.697,
+    35.937,
+    34.635,
+    35.084,
+    34.295,
+    32.965,
+    34.206,
+    35.549,
+    35.085,
+    34.461,
+    34.45,
+    33.974,
+    34.643,
+    34.5,
+    35.357,
+    35.723,
+    34.105,
+    34.732
+  ],
+  "profile": {
+    "start_ms": 32.522,
+    "idle": [
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 28
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 28
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 28
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 28
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 27
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 27
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 27
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 27
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 27
+      },
+      {
+        "working_set": 15441920,
+        "private_bytes": 2392064,
+        "gdi": 28,
+        "user": 27
+      }
+    ],
+    "wall_s": 10.002477099999851,
+    "cpu_s": 0.0,
+    "percent_one_core": 0.0,
+    "after_40": {
+      "working_set": 15470592,
+      "private_bytes": 2490368,
+      "gdi": 28,
+      "user": 29
+    },
+    "after_80": {
+      "working_set": 15470592,
+      "private_bytes": 2490368,
+      "gdi": 28,
+      "user": 29
+    },
+    "after_120": {
+      "working_set": 15470592,
+      "private_bytes": 2490368,
+      "gdi": 28,
+      "user": 29
+    },
+    "after_160": {
+      "working_set": 15474688,
+      "private_bytes": 2490368,
+      "gdi": 28,
+      "user": 29
+    },
+    "after_200": {
+      "working_set": 15474688,
+      "private_bytes": 2490368,
+      "gdi": 28,
+      "user": 29
+    }
+  }
+}
