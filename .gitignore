@@ -1,0 +1,9 @@
+/build*/
+/out/
+/.vs/
+*.user
+*.exe
+*.pdb
+JITNotepad.ini
+*.tmp
+*.bak

@@ -1,0 +1,33 @@
+name: Windows x64
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Configure
+        shell: pwsh
+        run: |
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $nsis)) {
+            choco install nsis -y --no-progress
+          }
+          cmake -S . -B build -A x64 "-DNSIS=$nsis"
+      - name: Compile
+        run: cmake --build build --config MinSizeRel --parallel
+      - name: Test
+        run: ctest --test-dir build -C MinSizeRel --output-on-failure
+      - name: Test native controls
+        timeout-minutes: 3
+        run: python -X utf8 tests/gui.py build/MinSizeRel/JITNotepad.exe
+      - name: Package
+        run: cmake --build build --config MinSizeRel --target installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JIT-NOTEPAD-Windows-x64
+          path: build/MinSizeRel/JITNotepad*.exe
